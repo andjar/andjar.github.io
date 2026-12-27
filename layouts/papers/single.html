@@ -2,6 +2,11 @@
 
 <article class="post-single">
   <header class="post-header">
+    {{- with .Params.publication_type }}
+    <div class="paper-badges" style="margin-bottom: 0.5rem;">
+      <span class="paper-badge paper-badge-type">{{ . }}</span>
+    </div>
+    {{- end }}
     <h1 class="post-title">
       {{ .Title }}
       {{- if .Draft }}<div class="draft-tag">DRAFT</div>{{- end }}
@@ -14,8 +19,10 @@
     {{- if not (.Param "hideMeta") }}
     <div class="post-meta">
         <span>{{ .Date.Format "January 2, 2006" }}</span>
+        {{- if .WordCount }}
         <span class="dot-divider"></span>
         <span>{{ .ReadingTime }} min read</span>
+        {{- end }}
     </div>
     {{- end }}
   </header>
@@ -28,7 +35,12 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg>
         <ul class="co-author-pills">
           {{- range . -}}
-          <li><a href="{{ .Permalink }}">{{ .LinkTitle }} ({{ index site.Taxonomies.coauthors (lower .Title) | len }})</a></li>
+          {{- $count := len (index site.Taxonomies.coauthors (lower .Title)) -}}
+          <li>
+            <a href="{{ .Permalink }}"{{ if eq .LinkTitle "Anders Hagen Jarmund" }} class="pill-self"{{ end }}>
+              {{ .LinkTitle }} <span class="pill-count">({{ $count }})</span>
+            </a>
+          </li>
           {{- end -}}
         </ul>
       </div>
@@ -47,16 +59,39 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-book"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>
             <ul class="co-author-pills">
               {{- range . -}}
-              <li><a href="{{ .Permalink }}">{{ .LinkTitle }} ({{ index site.Taxonomies.journal (lower .Title) | len }})</a></li>
+              {{- $jcount := len (index site.Taxonomies.journal (lower .Title)) -}}
+              <li>
+                <a href="{{ .Permalink }}">
+                  {{ .LinkTitle }} <span class="pill-count">({{ $jcount }})</span>
+                </a>
+              </li>
               {{- end -}}
             </ul>
           </div>
           {{ end }}
 
+          {{- if or .Params.volume .Params.issue .Params.pages }}
+          <div class="paper-meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-text"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg>
+            <span>
+              {{- with .Params.volume }}Vol. {{ . }}{{ end -}}
+              {{- with .Params.issue }}({{ . }}){{ end -}}
+              {{- with .Params.pages }}{{ if or $.Params.volume $.Params.issue }}, {{ end }}pp. {{ . }}{{ end -}}
+            </span>
+          </div>
+          {{- end }}
+
           {{ with .Params.doi }}
           <div class="paper-meta-item">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-link"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5"/><path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5"/></svg>
-            <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>
+            <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer" class="slink">{{ . }}</a>
+          </div>
+          {{ end }}
+
+          {{ with .Params.nva_id }}
+          <div class="paper-meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-building-bank"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></svg>
+            <a href="https://nva.sikt.no/registration/{{ . }}" target="_blank" rel="noopener noreferrer" class="slink">View record in NVA</a>
           </div>
           {{ end }}
         </div>
@@ -64,7 +99,7 @@
       <!-- ================================== -->
       <!-- END OF CUSTOM PAPER METADATA       -->
       <!-- ================================== -->
-      
+
       {{- if .Params.youtube }}
       <div class="video-container">
         <iframe src="https://www.youtube.com/embed/{{ .Params.youtube }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -72,23 +107,60 @@
       {{- end }}
     </div>
   </div>
-  
+
+  {{- if .Content }}
   <div class="post-content">
     {{- .Content -}}
   </div>
+  {{- end }}
 
-  {{ with .Params.doi }}
-    <div class="read-full-paper">
-      <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">Read the full paper here.</a>
-    </div>
-  {{ end }}
+  <div class="paper-actions">
+    {{- with .Params.doi }}
+      <a class="paper-action-btn paper-action-primary" href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">Read full paper</a>
+    {{- else -}}
+      {{- with .Params.external_url }}
+        <a class="paper-action-btn paper-action-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">Read full paper</a>
+      {{- end }}
+    {{- end }}
+
+    {{- $citeKey := printf "jarmund%s_%s" (.Date.Format "2006") (.File.ContentBaseName | replaceRE "[^a-zA-Z0-9]+" "_") -}}
+    {{- $authors := "" -}}
+    {{- with .Params.coauthors }}{{ $authors = delimit . " and " }}{{ end -}}
+    <button type="button" class="paper-action-btn paper-action-secondary" id="copy-bibtex-btn">Copy BibTeX</button>
+    <pre id="bibtex-source" style="display:none;">@article{ {{- $citeKey -}},
+  title     = { {{- .Title -}} },
+  author    = { {{- $authors -}} },
+  journal   = { {{- .Params.journal -}} },
+  year      = { {{- .Date.Format "2006" -}} }{{ with .Params.volume }},
+  volume    = { {{- . -}} }{{ end }}{{ with .Params.issue }},
+  number    = { {{- . -}} }{{ end }}{{ with .Params.pages }},
+  pages     = { {{- . -}} }{{ end }}{{ with .Params.doi }},
+  doi       = { {{- . -}} }{{ end }}
+}</pre>
+  </div>
+
+  <script>
+  (function() {
+    var btn = document.getElementById('copy-bibtex-btn');
+    var src = document.getElementById('bibtex-source');
+    if (btn && src && navigator.clipboard) {
+      btn.addEventListener('click', function() {
+        navigator.clipboard.writeText(src.textContent.trim()).then(function() {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied BibTeX!';
+          setTimeout(function() { btn.textContent = prev; }, 2000);
+        });
+      });
+    }
+  })();
+  </script>
 
   <footer class="post-footer">
     {{- if .Params.tags }}
     <ul class="post-tags">
       {{- range .Params.tags }}
-        {{ $tag := . }}
-        {{ $count := len (index $.Site.Taxonomies.tags $tag) }}
+        {{- $tag := . -}}
+        {{- $count := len (index $.Site.Taxonomies.tags (lower $tag)) -}}
         <li><a href="{{ "tags/" | absLangURL }}{{ $tag | urlize }}">{{ $tag }} ({{ $count }})</a></li>
       {{- end }}
     </ul>

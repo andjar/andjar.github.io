@@ -1,19 +1,18 @@
 {{- define "main" }}
 
+<div class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="page-description">{{ .Description }}</div>
+  {{- else }}
+  <div class="page-description">{{ len .Pages }} publications · synced with <a href="https://nva.sikt.no/research-profile/1164249" target="_blank" rel="noopener noreferrer" class="slink">NVA</a></div>
+  {{- end }}
+</div>
+
 {{- if .Content }}
-  <div class="page-header">
-    <h1>{{ .Title }}</h1>
-    {{- if .Description }}
-    <div class="page-description">{{ .Description }}</div>
-    {{- end }}
-  </div>
-  <div class="post-content">
-    {{ .Content }}
-  </div>
-{{- else }}
-  <div class="page-header">
-    <h1>{{ .Title }}</h1>
-  </div>
+<div class="post-content">
+  {{ .Content }}
+</div>
 {{- end }}
 
 <div class="posts">
@@ -24,22 +23,50 @@
 {{- range $pages.GroupByDate "2006" }}
   <div class="archive-year">
     <h2 class="archive-year-header">
-      {{.Key}}
+      {{ .Key }} <sup class="archive-count">{{ len .Pages }}</sup>
     </h2>
     {{- range .Pages }}
-    <article class="post-entry">
+    <article class="post-entry paper-entry">
       <header class="entry-header">
+        <div class="paper-badges">
+          {{- with .Params.publication_type }}
+          <span class="paper-badge paper-badge-type">{{ . }}</span>
+          {{- end }}
+          {{- with .Params.journal }}
+          <span class="paper-badge paper-badge-journal">{{ . }}</span>
+          {{- end }}
+        </div>
         <h2>
           {{ .Title }}
           {{- if .Draft }}<div class="draft-tag">DRAFT</div>{{- end }}
         </h2>
       </header>
-      <div class="entry-content">
-        <p>{{ .Summary | plainify | safeHTML }}</p>
+
+      {{- with .Params.coauthors }}
+      <div class="paper-authors-inline">
+        {{- range $idx, $author := . -}}
+          {{- if $idx }}, {{ end -}}
+          {{- if eq $author "Anders Hagen Jarmund" -}}
+            <strong class="author-self">{{ $author }}</strong>
+          {{- else -}}
+            {{ $author }}
+          {{- end -}}
+        {{- end -}}
       </div>
-      
-      <footer class="entry-footer">
-        {{- partial "post_meta.html" . -}}
+      {{- end }}
+
+      {{- with .RawSummary }}
+      <div class="entry-content">
+        <p>{{ . | plainify }}</p>
+      </div>
+      {{- end }}
+
+      <footer class="entry-footer paper-entry-footer">
+        <span>{{ .Date.Format "Jan 2006" }}</span>
+        {{- with .Params.doi }}
+        <span class="dot-divider"></span>
+        <span>DOI: {{ . }}</span>
+        {{- end }}
       </footer>
       <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
     </article>

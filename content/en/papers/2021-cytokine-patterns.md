@@ -17,9 +17,12 @@ coauthors:
   - "Runa Heimstad"
   - "Eszter Vanky"
   - "Ann-Charlotte Iversen"
-
 journal: "Frontiers in Immunology"
+publication_type: "Article"
+volume: "12"
+pages: "1-15"
 doi: "10.3389/fimmu.2021.752660"
+nva_id: "0198cc8d861c-caadb70a-e967-44fd-951a-3cd75e3cb71f"
 youtube: "aWeVus0I-e0"
 
 # Standard hugo params
