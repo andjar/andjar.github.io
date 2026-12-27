@@ -13,16 +13,14 @@ coauthors:
   - "Eirik Unneland"
   - "Berge Solberg"
   - "Bente Prytz Mjølstad"
-
 journal: "Frontiers in Medicine"
+publication_type: "Article"
+volume: "10"
 doi: "10.3389/fmed.2023.1069945"
+nva_id: "0198cc952ae4-439f4822-e6a4-4c89-bae8-465bf421ef0a"
 youtube: ""
 
 # Standard hugo params
 summary: ""
 tags: ["medicine", "professionalism", "medical education", "social media", "memes", "instagram", "first author"]
 ---
-
-To be written
-
-(Please note that AI has been used to generate this summary)

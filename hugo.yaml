@@ -1,13 +1,19 @@
 baseURL: "https://andjar.github.io/"
 title: ajarmund
 pagination:
-  pagerSize: 5
+  pagerSize: 10
 theme: PaperMod
 
 enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # needed for Fuse.js search
 
 minify:
   disableXML: true
@@ -19,13 +25,11 @@ taxonomies:
   tags: tags
 
 params:
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+  env: production
   title: ajarmund
-  description: "Anders Hagen Jarmund"
-  keywords: [Blog, Portfolio, PaperMod]
+  description: "Anders Hagen Jarmund — PhD student at NTNU researching neonatal ultrasound, pregnancy immunology, and data analysis."
+  keywords: [Research, Publications, NTNU, NeoDoppler, Immunology, Preeclampsia, Anders Hagen Jarmund]
   author: "Anders Hagen Jarmund"
-  # author: ["Me", "You"] # multiple authors
-  images: ["<link or path of image for opengraph, twitter-cards>"]
   DateFormat: "2006-01-02"
   defaultTheme: auto # dark, light
   disableThemeToggle: false
@@ -34,7 +38,7 @@ params:
   ShowShareButtons: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
-  ShowCodeCopyButtons: false
+  ShowCodeCopyButtons: true
   ShowWordCount: true
   ShowRssButtonInSectionTermList: true
   UseHugoToc: true
@@ -46,54 +50,28 @@ params:
   showtoc: false
   tocopen: false
 
-  assets:
-    # disableHLJS: true # to disable highlight.js
-    # disableFingerprinting: true
-    favicon: "<link / abs url>"
-    favicon16x16: "<link / abs url>"
-    favicon32x32: "<link / abs url>"
-    apple_touch_icon: "<link / abs url>"
-    safari_pinned_tab: "<link / abs url>"
-
   label:
     text: "Home"
-    icon: /apple-touch-icon.png
-    iconHeight: 35
-
-  # profile-mode
-  profileMode:
-    enabled: false # needs to be explicitly set
-    title: ExampleSite
-    subtitle: "This is subtitle"
-    imageUrl: "<img location>"
-    imageWidth: 120
-    imageHeight: 120
-    imageTitle: my image
-    buttons:
-      - name: Posts
-        url: posts
-      - name: Tags
-        url: tags
 
   socialIcons:
-        - name: "googlescholar"
-          url: "https://scholar.google.com/citations?user=3oRbzeoAAAAJ"
-        - name: "github"
-          url: "https://github.com/andjar"
-        - name: "inaturalist"
-          url: "https://www.inaturalist.org/people/ajarmund"
-        - name: "orcid"
-          url: "https://orcid.org/0000-0002-3923-1637"
-        - name: "email"
-          url: "mailto:anders.h.jarmund@ntnu.no"
-
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
+    - name: "googlescholar"
+      title: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=3oRbzeoAAAAJ"
+    - name: "orcid"
+      title: "ORCID"
+      url: "https://orcid.org/0000-0002-3923-1637"
+    - name: "nva"
+      title: "NVA Research Profile (Sikt)"
+      url: "https://nva.sikt.no/research-profile/1164249"
+    - name: "github"
+      title: "GitHub"
+      url: "https://github.com/andjar"
+    - name: "inaturalist"
+      title: "iNaturalist"
+      url: "https://www.inaturalist.org/people/ajarmund"
+    - name: "email"
+      title: "Email"
+      url: "mailto:anders.h.jarmund@ntnu.no"
 
   cover:
     hidden: true # hide everywhere but not in structured data
@@ -101,12 +79,11 @@ params:
     hiddenInSingle: true # hide on single page
 
   editPost:
-    URL: "https://github.com/andjar/content"
-    Text: "Suggest Changes" # edit text
-    appendFilePath: true # to append file path to Edit link
+    URL: "https://github.com/andjar/andjar.github.io/tree/main/content"
+    Text: "Suggest Changes"
+    appendFilePath: true
 
-  # for search
-  # https://fusejs.io/api/options.html
+  # for search (https://fusejs.io/api/options.html)
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
@@ -114,58 +91,57 @@ params:
     distance: 1000
     threshold: 0.4
     minMatchCharLength: 0
-    limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
+    limit: 15
     keys: ["title", "permalink", "summary", "content"]
+
 menu:
   main:
-    - identifier: papers
-      name: papers
-      url: /papers/
-      weight: 20
     - identifier: projects
       name: projects
       url: /projects/
       weight: 10
+    - identifier: papers
+      name: papers
+      url: /papers/
+      weight: 20
     - identifier: outreach
       name: outreach
       url: /outreach/
       weight: 30
+    - identifier: search
+      name: search
+      url: /search/
+      weight: 40
+
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true
 markup:
   highlight:
     noClasses: false
-    # anchorLineNos: true
-    # codeFences: true
-    # guessSyntax: true
-    # lineNos: true
-    # style: monokai
 
 defaultContentLanguage: en
 defaultContentLanguageInSubdir: true
 disableDefaultLanguageRedirect: false
 languages:
-  nb:
-    contentDir: content/nb
-    disabled: false
-    languageCode: nb-NO
-    languageDirection: ltr
-    languageName: Norwegian
-    weight: 2
-    params:
-      # home-info mode
-      homeInfoParams:
-        Title: "Hei \U0001F44B"
-        Content: "Velkommen! Jeg heter Anders Hagen Jarmund og er PhD-student ved NTNU i Trondheim. Forskningen min handler stort sett om [ultralyd og nyfødte](https://andjar.github.io/no/tags/neodoppler/) og [svangerskaps-immunologi](https://andjar.github.io/no/tags/immunology/). Andre hobby-prosjekter handler stort sett om [ai](https://andjar.github.io/no/tags/ai/) og [metodeutvikling](https://andjar.github.io/no/tags/method-development/). Jeg liker også å ta bilder [i naturen](https://www.inaturalist.org/people/ajarmund)."
   en:
     contentDir: content/en
     disabled: false
-    languageCode: en-US
-    languageDirection: ltr
-    languageName: English
+    locale: en-US
+    direction: ltr
+    label: English
     weight: 1
     params:
-      # home-info mode
       homeInfoParams:
         Title: "Hi there \U0001F44B"
         Content: "Welcome! My name is Anders Hagen Jarmund. I am a PhD student at NTNU, Norway. My main research interests are in the field of [ultrasound in neonates](https://andjar.github.io/en/tags/neodoppler/) and [pregnancy-related immunology](https://andjar.github.io/en/tags/immunology/). Other hobby projects are about [ai](https://andjar.github.io/en/tags/ai/) and [method development](https://andjar.github.io/en/tags/method-development/). I also enjoy [nature photography](https://www.inaturalist.org/people/ajarmund)."
+  nb:
+    contentDir: content/nb
+    disabled: false
+    locale: nb-NO
+    direction: ltr
+    label: Norwegian
+    weight: 2
+    params:
+      homeInfoParams:
+        Title: "Hei \U0001F44B"
+        Content: "Velkommen! Jeg heter Anders Hagen Jarmund og er PhD-student ved NTNU i Trondheim. Forskningen min handler stort sett om [ultralyd og nyfødte](https://andjar.github.io/en/tags/neodoppler/) og [svangerskaps-immunologi](https://andjar.github.io/en/tags/immunology/). Andre hobby-prosjekter handler stort sett om [ai](https://andjar.github.io/en/tags/ai/) og [metodeutvikling](https://andjar.github.io/en/tags/method-development/). Jeg liker også å ta bilder [i naturen](https://www.inaturalist.org/people/ajarmund)."
